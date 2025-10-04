@@ -36,20 +36,81 @@ const App = () => {
 
   // Conectar WebSocket al montar el componente
   useEffect(() => {
-    // Detectar si estamos en desarrollo o producción
-    const serverUrl = process.env.REACT_APP_BACKEND_URL || 
-      (window.location.hostname === 'localhost' 
-        ? 'http://localhost:5000' 
-        : `https://animatronics-backend.onrender.com`);
+    // Detectar backend URL
+    let serverUrl;
     
-    console.log('🔗 Conectando a:', serverUrl);
+    // 1. Primero: Variable de entorno (Railway/Render)
+    if (process.env.REACT_APP_BACKEND_URL) {
+      serverUrl = process.env.REACT_APP_BACKEND_URL;
+      console.log('🔗 Usando REACT_APP_BACKEND_URL:', serverUrl);
+    }
+    // 2. Segundo: Desarrollo local
+    else if (window.location.hostname === 'localhost') {
+      serverUrl = 'http://localhost:5000';
+      console.log('🔗 Desarrollo local:', serverUrl);
+    }
+    // 3. Tercero: Inferir de la URL actual (funciona en Railway/Render/cualquier hosting)
+    else {
+      // Si el frontend está en "animatronics-frontend.up.railway.app"
+      // El backend estará en "animatronics-backend.up.railway.app"
+      const currentHost = window.location.hostname;
+      const backendHost = currentHost.replace('frontend', 'backend');
+      serverUrl = `https://${backendHost}`;
+      console.log('🔗 Inferido automáticamente:', serverUrl);
+    }
     
+    console.log('🚀 Conectando WebSocket a:', serverUrl);
+    
+    // Configuración de Socket.IO con CORS y opciones de reconexión
     const newSocket = io(serverUrl, {
+      // Opciones de transporte
       transports: ['websocket', 'polling'],
+      
+      // CORS y credenciales
+      withCredentials: true,
+      
+      // Opciones de reconexión
       reconnection: true,
-      reconnectionAttempts: 5,
-      reconnectionDelay: 1000
+      reconnectionAttempts: 10,
+      reconnectionDelay: 1000,
+      reconnectionDelayMax: 5000,
+      
+      // Timeout
+      timeout: 20000,
+      
+      // Headers adicionales para CORS
+      extraHeaders: {
+        'Access-Control-Allow-Origin': window.location.origin
+      },
+      
+      // Query params para debugging
+      query: {
+        client: 'react-app',
+        version: '1.0'
+      }
     });
+    
+    // Event listeners para debugging de conexión
+    newSocket.on('connect_error', (error) => {
+      console.error('❌ Error de conexión:', error.message);
+      console.error('   Intentando conectar a:', serverUrl);
+      addSimpleLog(`❌ Error conectando al servidor: ${error.message}`);
+    });
+    
+    newSocket.on('connect_timeout', () => {
+      console.error('⏱️ Timeout de conexión');
+      addSimpleLog('⏱️ Timeout conectando al servidor');
+    });
+    
+    newSocket.on('reconnect_attempt', (attempt) => {
+      console.log(`🔄 Intento de reconexión ${attempt}...`);
+    });
+    
+    newSocket.on('reconnect_failed', () => {
+      console.error('❌ Falló la reconexión después de múltiples intentos');
+      addSimpleLog('❌ No se pudo reconectar al servidor');
+    });
+    
     setSocket(newSocket);
 
     // Eventos de conexión
