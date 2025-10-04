@@ -1,0 +1,198 @@
+/* client/src/App.css */
+
+.app {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+  color: white;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.5em;
+  margin: 0 0 10px 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.status-bar {
+  background: rgba(255,255,255,0.1);
+  padding: 10px 20px;
+  border-radius: 20px;
+  display: inline-block;
+  backdrop-filter: blur(10px);
+}
+
+.status-item {
+  margin-right: 20px;
+}
+
+.animatronics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto 30px auto;
+}
+
+.animatronic-card {
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 25px;
+  border: 2px solid;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.animatronic-card.connected {
+  border-color: #00ff88;
+  opacity: 1;
+}
+
+.animatronic-card.disconnected {
+  border-color: #ff4444;
+  opacity: 0.6;
+}
+
+.animatronic-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.card-status {
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.control-btn {
+  background: linear-gradient(45deg, #4CAF50, #45a049);
+  color: white;
+  border: none;
+  padding: 15px 10px;
+  border-radius: 10px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.control-btn:disabled {
+  background: #666;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.control-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.control-btn:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 1.5em;
+}
+
+.btn-label {
+  font-size: 0.9em;
+}
+
+.log-panel {
+  background: rgba(0,0,0,0.7);
+  border-radius: 10px;
+  padding: 15px;
+  max-width: 1000px;
+  margin: 0 auto;
+  height: 200px;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85em;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.log-header {
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.log-entry {
+  margin-bottom: 3px;
+  opacity: 0.9;
+}
+
+.log-empty {
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app {
+    padding: 10px;
+  }
+  
+  .header h1 {
+    font-size: 2em;
+  }
+  
+  .animatronics-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .controls-grid {
+    gap: 8px;
+  }
+  
+  .control-btn {
+    padding: 12px 8px;
+    font-size: 0.9em;
+  }
+  
+  .status-bar {
+    padding: 8px 15px;
+  }
+  
+  .status-item {
+    margin-right: 15px;
+    font-size: 0.9em;
+  }
+}
